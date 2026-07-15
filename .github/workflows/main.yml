@@ -1,0 +1,23 @@
+name: static-wweb
+on:
+  push:
+    branches: [ "master" ]
+permissions: 
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: cloning the repository
+        uses: actions/checkout@v4
+      - name: setup the file
+        uses: actions/configure-pages@v5
+      - name: uploading the file
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: deploy ing the files
+        uses: actions/deploy-pages@v4
+      
